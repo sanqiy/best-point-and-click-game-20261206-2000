@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Keeper's Last Letter — a point and click adventure</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <div id="tooltip" class="hidden"></div>
+
+  <header id="hud-bar">
+    <div class="hud-title">THE KEEPER'S LAST LETTER</div>
+    <div class="hud-group"><span class="hud-label">SCENE</span><span id="hud-scene" class="hud-value">The Cottage</span></div>
+    <div class="hud-group"><span class="hud-label">CLUES</span><span id="hud-clues" class="hud-value">0 / 3</span></div>
+    <div class="hud-group"><span class="hud-label">PUZZLES</span><span id="hud-puzzles" class="hud-value">0 / 3</span></div>
+    <button id="btn-mute" type="button">SOUND ON</button>
+  </header>
+
+  <div id="dialogue" class="hidden">
+    <div id="dlg-speaker">Mara</div>
+    <div id="dlg-text"></div>
+    <div id="dlg-next">click to continue ▸</div>
+  </div>
+
+  <div id="inventory">
+    <div class="inv-label">POCKETS</div>
+    <div id="inv-slots"></div>
+    <div id="inv-hint">Click an item, then click where to use it. Click two items to combine them.</div>
+  </div>
+
+  <footer id="hint-bar">Click a glowing spot to walk there and use it · Hover to see what it is</footer>
+
+  <section id="screen-start" class="screen">
+    <div class="screen-card">
+      <h1>THE KEEPER'S<br>LAST LETTER</h1>
+      <p class="tagline">A point and click adventure on a cliff above a cold sea</p>
+      <p>Ten years ago Mara left the lighthouse. Tonight the light went out,
+      and the letter on her desk — the one her father never sent — says the
+      ships will come at dawn. Walk the cottage, the cliff path and the lamp
+      room. Gather what you need, listen to old Bram, and light the lamp
+      before first light.</p>
+      <dl class="controls">
+        <div><dt>Click a hotspot</dt><dd>Walk there and use it</dd></div>
+        <div><dt>Hover</dt><dd>See what a hotspot is</dd></div>
+        <div><dt>Click an item</dt><dd>Select it, then click a hotspot to use it</dd></div>
+        <div><dt>Two items</dt><dd>Click one, then the other, to combine</dd></div>
+        <div><dt>Click dialogue</dt><dd>Continue the conversation</dd></div>
+        <div><dt>M</dt><dd>Mute</dd></div>
+      </dl>
+      <button id="btn-begin" type="button" class="big-btn">BEGIN THE NIGHT</button>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <div class="screen-card">
+      <h1 id="end-title">THE LIGHT IS LIT</h1>
+      <p id="end-stats" class="tagline"></p>
+      <p>The beam turns over the black water, slow and sure, and far out at
+      sea a ship answers with three short flashes. The keeper's last letter
+      is finished at last — and this time, somebody read it.</p>
+      <button id="btn-restart" type="button" class="big-btn">PLAY AGAIN (R)</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
